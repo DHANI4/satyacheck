@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Satya Check — AI Fact Intelligence | Indian Ops Database</title>
+  <meta name="description" content="Verify any Indian military operation or government claim with AI-powered fact checking against the Indian Ops Database." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- NAV -->
+    <nav id="navbar">
+      <div class="nav-brand">
+        <span class="brand-icon">⚡</span>
+        <span class="brand-text"><strong>Satya</strong> <span class="brand-accent">Check</span></span>
+      </div>
+      <div class="nav-right">
+        <div class="live-badge" id="liveBadge">
+          <span class="live-dot"></span>
+          <span data-en="LIVE" data-hi="लाइव">LIVE</span>
+        </div>
+        <button class="lang-btn active" id="btnEN" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="btnHI" onclick="setLang('hi')">हिंदी</button>
+      </div>
+    </nav>
+
+    <!-- TICKER -->
+    <div class="ticker-wrap">
+      <div class="ticker-label" data-en="LIVE UPDATES" data-hi="लाइव अपडेट">LIVE UPDATES</div>
+      <div class="ticker-track" id="tickerTrack"></div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-badge">
+        <span data-en="in AI-Powered Fact Intelligence — India Ops Database" data-hi="AI-संचालित तथ्य जांच — इंडिया ऑप्स डेटाबेस">in AI-Powered Fact Intelligence — India Ops Database</span>
+      </div>
+      <h1 class="hero-title" data-en="Verify Any Indian<br>Operation or Claim" data-hi="किसी भी भारतीय<br>ऑपरेशन की जांच करें">Verify Any Indian<br>Operation or Claim</h1>
+      <p class="hero-sub" data-en="Cross-reference claims against our verified Indian Ops database, live government sources, and AI-powered analysis. Get instant accuracy scores, corrections, and verified citations." data-hi="हमारे सत्यापित इंडियन ऑप्स डेटाबेस, लाइव सरकारी स्रोतों और AI विश्लेषण से दावों की क्रॉस-जांच करें। तुरंत सटीकता स्कोर, सुधार और सत्यापित उद्धरण प्राप्त करें।">Cross-reference claims against our verified Indian Ops database, live government sources, and AI-powered analysis. Get instant accuracy scores, corrections, and verified citations.</p>
+
+      <!-- STATS BAR -->
+      <div class="stats-bar">
+        <div class="stat-item">
+          <span class="stat-num" id="statRecords">79</span>
+          <span class="stat-label" data-en="DB RECORDS" data-hi="डेटाबेस रिकॉर्ड">DB RECORDS</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num green" id="statAccuracy">96.4%</span>
+          <span class="stat-label" data-en="ACCURACY RATE" data-hi="सटीकता दर">ACCURACY RATE</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num cyan" id="statToday">0</span>
+          <span class="stat-label" data-en="VERIFIED TODAY" data-hi="आज सत्यापित">VERIFIED TODAY</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num yellow">12</span>
+          <span class="stat-label" data-en="GOV SOURCES" data-hi="सरकारी स्रोत">GOV SOURCES</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num purple">AI</span>
+          <span class="stat-label" data-en="POWERED ANALYSIS" data-hi="AI विश्लेषण">POWERED ANALYSIS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN CHECKER -->
+    <section class="checker-section">
+      <div class="checker-card">
+        <div class="checker-header">
+          <div class="checker-title-row">
+            <span class="checker-icon">🔍</span>
+            <h2 class="checker-title" data-en="ENTER CLAIM OR SEARCH" data-hi="दावा दर्ज करें या खोजें">ENTER CLAIM OR SEARCH</h2>
+          </div>
+          <div class="checker-modes">
+            <button class="mode-btn active" data-mode="claim" onclick="setMode('claim')" data-en="Verify Claim" data-hi="दावा जांचें">Verify Claim</button>
+            <button class="mode-btn" data-mode="search" onclick="setMode('search')" data-en="Search Operation" data-hi="ऑपरेशन खोजें">Search Operation</button>
+            <button class="mode-btn" data-mode="browse" onclick="setMode('browse')" data-en="Browse All" data-hi="सभी देखें">Browse All</button>
+          </div>
+        </div>
+
+        <div class="input-area" id="inputArea">
+          <textarea id="claimInput" placeholder="e.g. India conducted surgical strikes in 2016 across the Line of Control..." rows="3"></textarea>
+          <div class="input-actions">
+            <button class="audio-btn" id="audioInputBtn" onclick="startVoiceInput()" title="Voice Input">
+              🎤 <span data-en="Speak" data-hi="बोलें">Speak</span>
+            </button>
+            <button class="clear-btn" onclick="clearAll()">✕</button>
+            <button class="verify-btn" id="verifyBtn" onclick="verifyClaim()">
+              <span class="btn-icon">⚡</span>
+              <span data-en="VERIFY NOW" data-hi="अभी जांचें">VERIFY NOW</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- QUICK EXAMPLES -->
+        <div class="quick-examples" id="quickExamples">
+          <span class="examples-label" data-en="Try:" data-hi="उदाहरण:">Try:</span>
+          <button class="example-chip" onclick="tryExample(this)" data-query="India did surgical strikes in 2016">Surgical Strikes 2016</button>
+          <button class="example-chip" onclick="tryExample(this)" data-query="Operation Sindoor struck terror targets in Pakistan 2025">Operation Sindoor</button>
+          <button class="example-chip" onclick="tryExample(this)" data-query="Balakot airstrike 2019 IAF">Balakot 2019</button>
+          <button class="example-chip" onclick="tryExample(this)" data-query="Operation Raahat evacuated Indians from Yemen">Op Raahat Yemen</button>
+          <button class="example-chip" onclick="tryExample(this)" data-query="India tested nuclear bomb in 1998 Pokhran">Pokhran 1998</button>
+        </div>
+
+        <!-- LOADING STATE -->
+        <div class="loading-state" id="loadingState" style="display:none">
+          <div class="loading-steps" id="loadingSteps"></div>
+        </div>
+
+        <!-- RESULT PANEL -->
+        <div class="result-panel" id="resultPanel" style="display:none"></div>
+
+        <!-- SEARCH RESULTS -->
+        <div class="search-results" id="searchResults" style="display:none"></div>
+
+        <!-- BROWSE PANEL -->
+        <div class="browse-panel" id="browsePanel" style="display:none"></div>
+      </div>
+    </section>
+
+    <!-- GOV SOURCES -->
+    <section class="sources-section">
+      <h3 class="section-title" data-en="CONNECTED GOVERNMENT SOURCES" data-hi="जुड़े सरकारी स्रोत">CONNECTED GOVERNMENT SOURCES</h3>
+      <div class="sources-grid" id="sourcesGrid"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-brand">⚡ <strong>Satya Check</strong></div>
+      <p class="footer-note" data-en="AI-Powered Fact Intelligence Platform | Indian Ops Database v2.0 | Data sourced from PIB, MoD, MEA & verified public records" data-hi="AI-संचालित तथ्य जांच प्लेटफ़ॉर्म | इंडियन ऑप्स डेटाबेस v2.0 | डेटा PIB, MoD, MEA और सत्यापित सार्वजनिक रिकॉर्ड से">AI-Powered Fact Intelligence Platform | Indian Ops Database v2.0 | Data sourced from PIB, MoD, MEA & verified public records</p>
+      <p class="footer-disclaimer" data-en="For research and educational purposes. Always verify with official government sources." data-hi="शोध और शैक्षिक उद्देश्यों के लिए। हमेशा आधिकारिक सरकारी स्रोतों से सत्यापित करें।">For research and educational purposes. Always verify with official government sources.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
